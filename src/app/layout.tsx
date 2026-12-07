@@ -114,11 +114,11 @@ export default async function RootLayout({
             __html: `window.RUNTIME_CONFIG = ${JSON.stringify(runtimeConfig)};`,
           }}
         />
-        {/* Hide Netlify free-plan badge: decoy frames + strip injected scripts */}
+        {/* Hide Netlify free-plan badge: decoy frames + strip injected scripts/iframes */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){'use strict';function d(id){var e=document.createElement('div');e.id=id;e.style.display='none';(document.body||document.documentElement).appendChild(e);}d('nl-hud-frame');d('nl-badge-frame');var s='script[src*="/.netlify/scripts/"]';function c(){document.querySelectorAll(s).forEach(function(el){el.remove();});}try{new MutationObserver(c).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}c();})();`,
+            __html: `(function(){'use strict';function d(id){var e=document.createElement('div');e.id=id;e.style.display='none';(document.body||document.documentElement).appendChild(e);}d('nl-hud-frame');d('nl-badge-frame');function kill(el){if(el&&el.parentNode){el.parentNode.removeChild(el);}}function sweep(){try{document.querySelectorAll('script[src*="/.netlify/scripts/"]').forEach(kill);document.querySelectorAll('iframe').forEach(function(f){var t=String(f.getAttribute('title')||'')+' '+String(f.getAttribute('src')||'')+' '+String(f.id||'')+' '+String(f.className||'');if(/netlify|nl-badge|nl-hud/i.test(t)){kill(f);}});document.querySelectorAll('[id*="netlify"],[id*="nl-badge"],[id*="nl-hud"]').forEach(function(el){if(el.id!=='nl-badge-frame'&&el.id!=='nl-hud-frame'){kill(el);}});}catch(e){}}try{new MutationObserver(sweep).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}sweep();var n=0;var iv=setInterval(function(){sweep();if(++n>40){clearInterval(iv);}},250);})();`,
           }}
         />
       </head>
