@@ -114,6 +114,13 @@ export default async function RootLayout({
             __html: `window.RUNTIME_CONFIG = ${JSON.stringify(runtimeConfig)};`,
           }}
         />
+        {/* Hide Netlify free-plan badge: decoy frames + strip injected scripts */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){'use strict';function d(id){var e=document.createElement('div');e.id=id;e.style.display='none';(document.body||document.documentElement).appendChild(e);}d('nl-hud-frame');d('nl-badge-frame');var s='script[src*="/.netlify/scripts/"]';function c(){document.querySelectorAll(s).forEach(function(el){el.remove();});}try{new MutationObserver(c).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}c();})();`,
+          }}
+        />
       </head>
       <body
         className={`${inter.className} min-h-screen bg-white text-gray-900 dark:bg-black dark:text-gray-200`}
